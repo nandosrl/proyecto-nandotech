@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicio técnico · NandoTech</title>
+    <meta name="description" content="Reparación de PC, laptops y celulares en Guayaquil: formateo, pantallas, baterías y más. Cotiza en línea." />
+    <meta name="theme-color" content="#fbf9f6" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b9d5e8'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' font-family='Arial' font-weight='700' fill='%2322343f'%3En%3C/text%3E%3C/svg%3E" />
+
+    <!-- Tema guardado: se aplica antes de pintar para evitar el parpadeo -->
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        const guardado = localStorage.getItem("nandotech-tema");
+        const oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.tema = guardado || (oscuro ? "oscuro" : "claro");
+      } catch (error) {
+        document.documentElement.dataset.tema = "claro";
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Krub:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="barra">
+      <div class="barra__contenido contenedor">
+        <a class="logo" href="index.html" aria-label="NandoTech, ir al inicio">
+          <span class="logo__marca" aria-hidden="true">n</span>
+          <span>nando<strong>tech</strong></span>
+        </a>
+
+        <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="navegacion" id="menu-principal" aria-label="Principal">
+          <ul class="navegacion__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="servicios.html">Servicio técnico</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+          <button class="tema-boton" id="tema-boton" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+            <svg class="icono icono--luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icono icono--sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span>Tema oscuro</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="titulo-pagina" aria-labelledby="titulo-servicio">
+        <div class="contenedor">
+          <span class="sobretitulo">Servicio técnico</span>
+          <h1 id="titulo-servicio">Reparamos tus PC y celulares</h1>
+          <p>Diagnóstico claro, repuestos de calidad y garantía por escrito en cada trabajo.</p>
+        </div>
+      </section>
+
+      <section class="contenedor" aria-label="Servicios ofrecidos">
+        <article class="servicio" id="pc">
+          <div>
+            <span class="sobretitulo">PC y laptops</span>
+            <h2>Servicio técnico de computadoras</h2>
+            <p class="texto-suave">Desde un equipo lento hasta una pantalla rota: lo revisamos y te decimos qué conviene.</p>
+            <ul class="lista-check">
+              <li>Formateo e instalación de Windows y programas</li>
+              <li>Mantenimiento preventivo y limpieza interna</li>
+              <li>Cambio a SSD y clonación de datos</li>
+              <li>Cambio de pantalla, teclado y batería de laptop</li>
+              <li>Eliminación de virus y optimización</li>
+              <li>Recuperación de información</li>
+            </ul>
+            <a class="boton boton--menta" href="#cotizador">Cotizar este servicio</a>
+          </div>
+          <figure class="servicio__foto">
+            <img src="images/servicio-pc.jpg" alt="Laptop abierta durante un mantenimiento interno" width="1600" height="1200" loading="lazy" />
+          </figure>
+        </article>
+
+        <article class="servicio servicio--inversa" id="celulares">
+          <div>
+            <span class="sobretitulo">Celulares</span>
+            <h2>Servicio técnico de celulares</h2>
+            <p class="texto-suave">Reparamos las fallas más comunes en Android y iPhone, con pruebas antes de entregarlo.</p>
+            <ul class="lista-check">
+              <li>Cambio de pantalla y vidrio</li>
+              <li>Cambio de batería</li>
+              <li>Puerto de carga y botones</li>
+              <li>Software, actualizaciones y restauración</li>
+              <li>Cámara, micrófono y parlante</li>
+              <li>Diagnóstico de daños por líquidos</li>
+            </ul>
+            <a class="boton boton--menta" href="#cotizador">Cotizar este servicio</a>
+          </div>
+          <figure class="servicio__foto">
+            <img src="images/servicio-celulares.jpg" alt="Técnico reparando un celular con herramientas de precisión" width="1600" height="1200" loading="lazy" />
+          </figure>
+        </article>
+      </section>
+
+      <!-- COTIZADOR -->
+      <section class="seccion" id="cotizador" aria-labelledby="titulo-cotizador">
+        <div class="contenedor">
+          <div class="cotizador">
+            <div>
+              <span class="sobretitulo">Cotizador en línea</span>
+              <h2 id="titulo-cotizador">Calcula un valor aproximado</h2>
+              <p>Elige tu dispositivo y el servicio. El valor es de mano de obra y puede cambiar según el modelo y el repuesto.</p>
+              <div class="cotizador__form">
+                <div class="campo">
+                  <label for="cot-dispositivo">Dispositivo</label>
+                  <select id="cot-dispositivo">
+                    <option value="pc">PC o laptop</option>
+                    <option value="celular">Celular</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="cot-servicio">Servicio</label>
+                  <select id="cot-servicio"></select>
+                </div>
+              </div>
+            </div>
+            <div class="cotizador__resultado" id="cot-resultado" aria-live="polite">
+              <p class="nota">Valor aproximado de mano de obra</p>
+              <p class="cotizador__rango" data-cot-rango>$0,00</p>
+              <p><strong>Tiempo estimado:</strong> <span data-cot-tiempo>-</span></p>
+              <a class="boton" data-cot-whatsapp href="#" target="_blank" rel="noopener">Pedir cotización exacta</a>
+              <p class="nota" style="margin-top: 1.2rem">Los repuestos se cotizan aparte según el modelo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESO -->
+      <section class="seccion seccion--tinte" aria-labelledby="titulo-pasos">
+        <div class="contenedor">
+          <header class="seccion__cabecera">
+            <span class="sobretitulo">Cómo trabajamos</span>
+            <h2 id="titulo-pasos">Del diagnóstico a la entrega</h2>
+          </header>
+          <ol class="pasos">
+            <li class="paso"><h3>Diagnóstico</h3><p>Revisamos el equipo y te explicamos la falla en palabras simples.</p></li>
+            <li class="paso"><h3>Cotización</h3><p>Valor y tiempo estimado antes de empezar. Sin cobros ocultos.</p></li>
+            <li class="paso"><h3>Reparación</h3><p>Repuestos de calidad y cuidado de tu información personal.</p></li>
+            <li class="paso"><h3>Entrega</h3><p>Pruebas contigo y garantía por escrito del trabajo realizado.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="seccion" aria-labelledby="titulo-faq">
+        <div class="contenedor">
+          <header class="seccion__cabecera">
+            <span class="sobretitulo">Preguntas frecuentes</span>
+            <h2 id="titulo-faq">Lo que más nos preguntan</h2>
+          </header>
+          <div class="acordeon">
+            <div class="acordeon__item">
+              <h3><button class="acordeon__boton" type="button" id="faq-b1" aria-expanded="false" aria-controls="faq-p1">¿Cuánto demora una reparación?</button></h3>
+              <div class="acordeon__panel" id="faq-p1" role="region" aria-labelledby="faq-b1"><p>Los trabajos simples (formateo, batería, software) suelen quedar el mismo día. Pantallas, cámaras o daños por líquidos pueden tomar de 1 a 5 días según el repuesto.</p></div>
+            </div>
+            <div class="acordeon__item">
+              <h3><button class="acordeon__boton" type="button" id="faq-b2" aria-expanded="false" aria-controls="faq-p2">¿Qué pasa con mi información?</button></h3>
+              <div class="acordeon__panel" id="faq-p2" role="region" aria-labelledby="faq-b2"><p>No revisamos tus archivos ni tus mensajes. Si el trabajo puede afectar tus datos, te avisamos antes y, si es posible, hacemos una copia de seguridad.</p></div>
+            </div>
+            <div class="acordeon__item">
+              <h3><button class="acordeon__boton" type="button" id="faq-b3" aria-expanded="false" aria-controls="faq-p3">¿Dan garantía por la reparación?</button></h3>
+              <div class="acordeon__panel" id="faq-p3" role="region" aria-labelledby="faq-b3"><p>Sí. Cada trabajo incluye garantía por escrito sobre la reparación y el repuesto instalado. No cubre golpes ni humedad posteriores a la entrega.</p></div>
+            </div>
+            <div class="acordeon__item">
+              <h3><button class="acordeon__boton" type="button" id="faq-b4" aria-expanded="false" aria-controls="faq-p4">¿Cobran por el diagnóstico?</button></h3>
+              <div class="acordeon__panel" id="faq-p4" role="region" aria-labelledby="faq-b4"><p>El diagnóstico se descuenta del valor final si decides reparar con nosotros. Te informamos el valor antes de revisar el equipo.</p></div>
+            </div>
+            <div class="acordeon__item">
+              <h3><button class="acordeon__boton" type="button" id="faq-b5" aria-expanded="false" aria-controls="faq-p5">¿Puedo comprar el equipo y que me lo configuren?</button></h3>
+              <div class="acordeon__panel" id="faq-p5" role="region" aria-labelledby="faq-b5"><p>Claro. Entregamos los equipos configurados, con tus programas y cuentas listas para usar.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a class="flotante" href="https://wa.me/593996740999?text=Hola%20NandoTech%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+      <svg class="icono " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    </a>
+
+    <footer class="footer">
+      <div class="contenedor">
+        <div class="footer__rejilla">
+          <section>
+            <h2>nandotech</h2>
+            <p>Venta de equipos tecnológicos y servicio técnico para PC y celulares en Guayaquil.</p>
+            <p class="estado-negocio" data-estado-negocio>Consultando horario…</p>
+          </section>
+          <nav aria-label="Secciones del sitio">
+            <h2>Navegación</h2>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="tienda.html">Tienda</a></li>
+              <li><a href="servicios.html">Servicio técnico</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+          <section>
+            <h2>Contacto</h2>
+            <ul>
+              <li><a href="https://wa.me/593996740999" target="_blank" rel="noopener">WhatsApp 099 674 0999</a></li>
+              <li><a href="mailto:lsuarez.desarrrollo@gmail.com">lsuarez.desarrrollo@gmail.com</a></li>
+              <li>Guayaquil, Ecuador</li>
+            </ul>
+          </section>
+        </div>
+        <p class="footer__copy">© <span data-anio>2026</span> NandoTech · Proyecto del primer parcial, Desarrollo de Aplicaciones Web · Universidad de Guayaquil</p>
+      </div>
+    </footer>
+
+    <script src="js/datos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/servicios.js"></script>
+  </body>
+</html>

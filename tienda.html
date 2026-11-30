@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tienda · NandoTech</title>
+    <meta name="description" content="Catálogo de PC, laptops, celulares y accesorios de NandoTech. Filtra por categoría, busca y compara precios." />
+    <meta name="theme-color" content="#fbf9f6" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23b9d5e8'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' font-family='Arial' font-weight='700' fill='%2322343f'%3En%3C/text%3E%3C/svg%3E" />
+
+    <!-- Tema guardado: se aplica antes de pintar para evitar el parpadeo -->
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        const guardado = localStorage.getItem("nandotech-tema");
+        const oscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.tema = guardado || (oscuro ? "oscuro" : "claro");
+      } catch (error) {
+        document.documentElement.dataset.tema = "claro";
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Krub:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <header class="barra">
+      <div class="barra__contenido contenedor">
+        <a class="logo" href="index.html" aria-label="NandoTech, ir al inicio">
+          <span class="logo__marca" aria-hidden="true">n</span>
+          <span>nando<strong>tech</strong></span>
+        </a>
+
+        <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="navegacion" id="menu-principal" aria-label="Principal">
+          <ul class="navegacion__lista">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="servicios.html">Servicio técnico</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+          <button class="tema-boton" id="tema-boton" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+            <svg class="icono icono--luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icono icono--sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span>Tema oscuro</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="titulo-pagina" aria-labelledby="titulo-tienda">
+        <div class="contenedor">
+          <span class="sobretitulo">Tienda</span>
+          <h1 id="titulo-tienda">Equipos y accesorios</h1>
+          <p>Elige por categoría, busca por nombre y consulta por WhatsApp.</p>
+        </div>
+      </section>
+
+      <section class="contenedor" aria-label="Catálogo de productos">
+        <div class="herramientas">
+          <div class="campo herramientas__buscar">
+            <label for="buscador">Buscar</label>
+            <input id="buscador" type="search" placeholder="Ej: laptop, audífonos, monitor" autocomplete="off" />
+          </div>
+          <div class="herramientas__fila">
+            <div class="chips" role="group" aria-label="Filtrar por categoría">
+              <button class="chip" type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+              <button class="chip" type="button" data-categoria="computo" aria-pressed="false">PC y laptops</button>
+              <button class="chip" type="button" data-categoria="celulares" aria-pressed="false">Celulares</button>
+              <button class="chip" type="button" data-categoria="accesorios" aria-pressed="false">Accesorios</button>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="orden">Ordenar por</label>
+            <select id="orden">
+              <option value="relevancia">Destacados</option>
+              <option value="menor">Precio: de menor a mayor</option>
+              <option value="mayor">Precio: de mayor a menor</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="conteo" id="conteo" aria-live="polite"></p>
+        <div class="productos" id="lista-productos"></div>
+
+        <div class="vacio" id="vacio" hidden>
+          <h2>No encontramos productos con esa búsqueda</h2>
+          <p class="texto-suave">Prueba con otra palabra o quita los filtros.</p>
+          <button class="boton" type="button" id="limpiar">Quitar filtros</button>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="titulo-asesoria">
+        <div class="contenedor">
+          <div class="cta">
+            <div>
+              <h2 id="titulo-asesoria">¿No encuentras lo que buscas?</h2>
+              <p>Conseguimos equipos y repuestos por encargo. Dinos qué necesitas y te cotizamos.</p>
+            </div>
+            <div class="acciones"><a class="boton" href="contacto.html">Pedir cotización</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cuadro de detalle del producto (se llena con JavaScript) -->
+    <dialog class="detalle" id="detalle" aria-labelledby="d-nombre">
+      <button class="detalle__cerrar" type="button" data-d-cerrar aria-label="Cerrar detalle">×</button>
+      <img class="detalle__imagen" src="" alt="" />
+      <div class="detalle__cuerpo">
+        <p class="tarjeta-producto__categoria" data-d-categoria></p>
+        <h2 id="d-nombre" data-d-nombre></h2>
+        <p data-d-descripcion></p>
+        <ul class="detalle__lista" data-d-lista></ul>
+        <p class="precio" data-d-precio></p>
+        <div class="acciones">
+          <a class="boton" data-d-whatsapp href="#" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+        </div>
+        <p class="nota">Confirma disponibilidad y garantía por WhatsApp.</p>
+      </div>
+    </dialog>
+
+    <a class="flotante" href="https://wa.me/593996740999?text=Hola%20NandoTech%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+      <svg class="icono " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.3A8.4 8.4 0 1 1 21 11.5z"/></svg>
+    </a>
+
+    <footer class="footer">
+      <div class="contenedor">
+        <div class="footer__rejilla">
+          <section>
+            <h2>nandotech</h2>
+            <p>Venta de equipos tecnológicos y servicio técnico para PC y celulares en Guayaquil.</p>
+            <p class="estado-negocio" data-estado-negocio>Consultando horario…</p>
+          </section>
+          <nav aria-label="Secciones del sitio">
+            <h2>Navegación</h2>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="tienda.html">Tienda</a></li>
+              <li><a href="servicios.html">Servicio técnico</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+          <section>
+            <h2>Contacto</h2>
+            <ul>
+              <li><a href="https://wa.me/593996740999" target="_blank" rel="noopener">WhatsApp 099 674 0999</a></li>
+              <li><a href="mailto:lsuarez.desarrrollo@gmail.com">lsuarez.desarrrollo@gmail.com</a></li>
+              <li>Guayaquil, Ecuador</li>
+            </ul>
+          </section>
+        </div>
+        <p class="footer__copy">© <span data-anio>2026</span> NandoTech · Proyecto del primer parcial, Desarrollo de Aplicaciones Web · Universidad de Guayaquil</p>
+      </div>
+    </footer>
+
+    <script src="js/datos.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/tarjetas.js"></script>
+    <script src="js/tienda.js"></script>
+  </body>
+</html>
